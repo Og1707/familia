@@ -1,0 +1,36 @@
+{
+  "name": "navidad-en-familia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config frontend/vite.config.js",
+    "dev:api": "wrangler dev --config backend/wrangler.toml --port 8787",
+    "build": "vite build --config frontend/vite.config.js",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "admin": "node scripts/admin.mjs",
+    "db:migrate": "wrangler d1 migrations apply DB --local --config backend/wrangler.toml"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.0",
+    "@fontsource/inter": "^5.2.0",
+    "lucide": "^0.468.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "miniflare": "^4.20251101.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.50.0"
+  },
+  "overrides": {
+    "undici": "^7.30.1",
+    "ws": "^8.23.0",
+    "sharp": "^0.35.6"
+  }
+}

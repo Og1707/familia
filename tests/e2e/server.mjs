@@ -1,0 +1,13 @@
+import {fixture} from '../helpers.js';
+import sharp from 'sharp';
+import {mkdir,mkdtemp} from 'node:fs/promises';
+import {join} from 'node:path';
+import {optimizePhoto,storePhoto} from '../../scripts/photos.mjs';
+const {mf,db}=await fixture({port:8787,host:'localhost',bindings:{ALLOWED_ORIGIN:'http://127.0.0.1:5173'}});
+const receiver=await db.prepare("SELECT receiver_id FROM assignments WHERE giver_id='p3'").first();
+await mkdir('private',{recursive:true});const photoDir=await mkdtemp('private/e2e-photo-');
+const input=join(photoDir,'synthetic.png');
+await sharp({create:{width:48,height:60,channels:3,background:'#245b46'}}).png().toFile(input);
+await storePhoto(receiver.receiver_id,'synthetic.webp',await optimizePhoto(input),{outputDir:photoDir,q:async(sql,params)=>(await db.prepare(sql).bind(...params).all()).results});
+await mf.ready;console.log('D1 E2E aislada disponible.');
+process.on('SIGTERM',async()=>{await mf.dispose();process.exit(0);});

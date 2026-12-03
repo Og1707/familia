@@ -1,0 +1,28 @@
+node_modules/
+.npm-cache/
+dist/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+Participantes.txt
+assets-private/**
+!assets-private/participants/.gitkeep
+private/
+test-results/
+playwright-report/
+*.log
+
+# Bases de datos locales
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Credenciales y certificados
+*.pem
+*.key
+*.p12
+*.pfx

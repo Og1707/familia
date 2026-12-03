@@ -1,0 +1,12 @@
+name = "navidad-en-familia-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://og1707.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "navidad-en-familia"
+database_id = "a182eeda-875f-497e-8693-2808c2300821"
+migrations_dir = "migrations"
